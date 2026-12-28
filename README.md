@@ -34,3 +34,7 @@ Example JSON (fictional):
 ```
 
 Allowed states: working, monitoring, done, idle, blocked, planned, unknown.
+
+## Service marks
+
+The ChatGPT and Claude avatars use their public site icons from [ChatGPT](https://chatgpt.com/) and [Claude](https://claude.com/). The Gemini avatar uses the [Gemini icon from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Gemini_icon_2025.svg), derived from Google's product artwork. The marks identify the respective services, belong to their respective owners, and are not the Dot Office logo or a claim of endorsement. The break and thinking animations are decorative representations of reported statuses, not service-provided activity.
