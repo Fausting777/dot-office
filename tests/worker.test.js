@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker/index.js';
+const url='https://example.test';
+let row=null;
+const DB={prepare(sql){return {first:async()=>row,bind(payload){return {run:async()=>{row={payload}}}}}}};
+const env={DB,PUBLISH_TOKEN:'test-only-publisher-secret'};
+const req=(path,opts)=>new Request(url+path,opts);
+const payload={mode:'working',focus:'Demo',pc:'unknown',team:[],projects:[]};
+test('empty dashboard contains no private data',async()=>{const r=await worker.fetch(req('/api/snapshot'),env);assert.equal(r.status,200);assert.deepEqual((await r.json()).projects,[])});
+test('dashboard renders',async()=>{const r=await worker.fetch(req('/'),env);assert.equal(r.status,200);assert.match(await r.text(),/Dot Office/)});
+test('writes fail closed',async()=>{for(const e of [env,{DB}]){const r=await worker.fetch(req('/api/snapshot',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),e);assert.equal(r.status,401)}});
+test('authorized report persists',async()=>{const r=await worker.fetch(req('/api/snapshot',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+env.PUBLISH_TOKEN},body:JSON.stringify(payload)}),env);assert.equal(r.status,200);const data=await (await worker.fetch(req('/api/snapshot'),env)).json();assert.equal(data.focus,'Demo');assert.ok(data.asOf)});
+test('invalid report rejected',async()=>{const r=await worker.fetch(req('/api/snapshot',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+env.PUBLISH_TOKEN},body:'{}'}),env);assert.equal(r.status,400)});
