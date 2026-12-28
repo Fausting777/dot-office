@@ -38,3 +38,9 @@ Allowed states: working, monitoring, done, idle, blocked, planned, unknown.
 ## Service marks
 
 The ChatGPT and Claude avatars use their public site icons from [ChatGPT](https://chatgpt.com/) and [Claude](https://claude.com/). The Gemini avatar uses the [Gemini icon from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Gemini_icon_2025.svg), derived from Google's product artwork. The marks identify the respective services, belong to their respective owners, and are not the Dot Office logo or a claim of endorsement. The break and thinking animations are decorative representations of reported statuses, not service-provided activity.
+
+## GitHub Pages frontend
+
+Run `node scripts/build-pages.mjs`, publish `docs/` from the default branch, and open the Pages URL with `#backend=https%3A%2F%2FYOUR-PRIVATE-SITE.chatgpt.site` (or enter that address manually). The frontend only renders private reports in memory after the owner signs in to the backend and explicitly permits that session in the new tab. Keep the private tab open while viewing live reports. The bridge uses a per-session random nonce and validates both sender origin and window; no access token, reports or credentials are stored in the repository or GitHub Pages.
+
+The backend must be owner-authenticated at the hosting gateway. In the portable Worker, set `PAGES_ORIGIN` to the exact HTTPS GitHub Pages origin only after the backend has that authentication. The bridge is disabled when the variable is missing. Do not enable it for an unauthenticated deployment. The hosted private office has its own fixed allowed origin.
