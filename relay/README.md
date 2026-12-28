@@ -1,0 +1,2 @@
+# Dot Office shared connection
+Hosted authentication creates an independent workspace per signed-in user. Read access is via a signed 24-hour session; agent publisher keys are scoped to one workspace and are rotatable. D1 payloads are AES-GCM encrypted per workspace; anonymous API requests are rejected. No raw messages or credentials should be sent in reports. The owner bridge allows only the configured private publisher to publish to the legacy owner's workspace. Configure secrets in the hosting platform; never hardcode them.
